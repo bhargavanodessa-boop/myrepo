@@ -1,0 +1,33 @@
+
+### `build.yml`
+
+```yaml
+name: Build Synergy Local Windows EXE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: pip install pyinstaller pynput PySide6
+
+      - name: Build EXE
+        run: pyinstaller --noconfirm --onefile --windowed main.py
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: synergy_local_exe
+          path: dist/main.exe
